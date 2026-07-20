@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, Dimensions } from 'react-native';
-import Animated, { FadeInDown, withRepeat, withTiming, useSharedValue, useAnimatedStyle, Easing } from 'react-native-reanimated';
+
 import { LinearGradient } from 'expo-linear-gradient';
 import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
@@ -13,18 +13,16 @@ export function ProfileHeader() {
   const { colors, isDark } = useTheme();
 
   // Floating background shape animations
-  const floatY = useSharedValue(0);
+
   React.useEffect(() => {
     floatY.value = withRepeat(
-      withTiming(-20, { duration: 4000, easing: Easing.inOut(Easing.ease) }),
+
       -1,
       true
     );
   }, []);
 
-  const animatedShapeStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: floatY.value }],
-  }));
+  
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -45,12 +43,12 @@ export function ProfileHeader() {
           colors={[colors.primary + '30', colors.background]}
           style={StyleSheet.absoluteFill}
         />
-        <Animated.View style={[styles.blob1, { backgroundColor: colors.secondary + '40' }, animatedShapeStyle]} />
-        <Animated.View style={[styles.blob2, { backgroundColor: colors.primary + '40' }, animatedShapeStyle]} />
+        <View style={[styles.blob1, { backgroundColor: colors.secondary + '40' }, animatedShapeStyle]} />
+        <View style={[styles.blob2, { backgroundColor: colors.primary + '40' }, animatedShapeStyle]} />
       </View>
 
       <BlurView intensity={isDark ? 20 : 60} tint={isDark ? 'dark' : 'light'} style={styles.blurOverlay}>
-        <Animated.View entering={FadeInDown.duration(600).springify().damping(15)} style={styles.content}>
+        <View style={styles.content}>
           
           <View style={styles.dateBadge}>
             <Text style={[Typography.styles.small, { color: colors.textSecondary }]}>{currentDate}</Text>
@@ -91,7 +89,7 @@ export function ProfileHeader() {
             </Text>
           </View>
 
-        </Animated.View>
+        </View>
       </BlurView>
     </View>
   );

@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { View, StyleSheet, ViewProps, StyleProp, ViewStyle, TouchableOpacity } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Radius, Shadows, Spacing } from '@/theme';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+
 
 export interface CardProps extends ViewProps {
   children: React.ReactNode;
@@ -48,9 +48,9 @@ export const Card = memo(function Card({ children, onPress, style, elevated = tr
 
   if (animated) {
     return (
-      <Animated.View entering={enteringAnimation}>
+      <View>
         {content}
-      </Animated.View>
+      </View>
     );
   }
 

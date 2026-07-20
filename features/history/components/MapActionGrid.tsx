@@ -1,36 +1,32 @@
 import React from 'react';
 import { View, StyleSheet, Text, Pressable } from 'react-native';
-import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+
 import { Navigation, Share2, Copy, Star } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 
 const ActionButton = ({ icon: Icon, label, color, onPress, delay }: any) => {
   const { colors, isDark } = useTheme();
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }]
-  }));
+
+  
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.92, { damping: 15, stiffness: 300 });
+
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   };
 
   return (
-    <Animated.View entering={FadeInDown.delay(delay).springify()}>
-      <AnimatedPressable
+    <View>
+      <TouchableOpacity
         style={[
           styles.actionBtn,
-          { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm },
-          animatedStyle
-        ]}
+          { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
         onPress={onPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
@@ -41,8 +37,8 @@ const ActionButton = ({ icon: Icon, label, color, onPress, delay }: any) => {
         <Text style={[Typography.styles.caption, { color: colors.text, marginTop: Spacing.sm, fontWeight: '500', textAlign: 'center' }]}>
           {label}
         </Text>
-      </AnimatedPressable>
-    </Animated.View>
+      </TouchableOpacity>
+    </View>
   );
 };
 

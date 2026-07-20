@@ -1,6 +1,6 @@
 import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Swipeable } from 'react-native-gesture-handler';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
@@ -10,11 +10,11 @@ import { StatusBadge } from './StatusBadge';
 import { PriorityBadge } from './PriorityBadge';
 import * as Haptics from 'expo-haptics';
 import { useFavorites } from '@/features/favorites/hooks/useFavorites';
-import AnimatedIcon from 'react-native-reanimated'; 
+ 
 import { SurveyImagePreview } from './SurveyImagePreview';
 import { MiniMapPreview } from './MiniMapPreview';
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 interface SurveyHistoryCardProps {
   item: Survey;
@@ -33,20 +33,18 @@ export const SurveyHistoryCard = React.memo(function SurveyHistoryCard({
 }: SurveyHistoryCardProps) {
   const { colors, isDark } = useTheme();
   const swipeableRef = useRef<Swipeable>(null);
-  const scale = useSharedValue(1);
+
   const { isFavorite, toggleFavorite } = useFavorites();
   const isFav = isFavorite(item.id);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+  
 
   const handlePressIn = useCallback(() => {
-    scale.value = withSpring(0.98, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const handlePressOut = useCallback(() => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const renderRightActions = useCallback(() => (
@@ -72,7 +70,7 @@ export const SurveyHistoryCard = React.memo(function SurveyHistoryCard({
   });
 
   return (
-    <Animated.View entering={FadeInDown.delay(Math.min(index * 80, 400)).duration(400).springify().damping(16)}>
+    <View>
       <Swipeable
         ref={swipeableRef}
         renderRightActions={renderRightActions}
@@ -81,7 +79,7 @@ export const SurveyHistoryCard = React.memo(function SurveyHistoryCard({
         rightThreshold={40}
         overshootRight={false}
       >
-        <AnimatedTouchable
+        <TouchableOpacity
           activeOpacity={1}
           onPress={() => onPress(item)}
           onLongPress={() => onLongPress(item)}
@@ -172,9 +170,9 @@ export const SurveyHistoryCard = React.memo(function SurveyHistoryCard({
               <Ionicons name="chevron-forward" size={14} color={colors.primary} style={{ marginLeft: 2 }} />
             </View>
           </View>
-        </AnimatedTouchable>
+        </TouchableOpacity>
       </Swipeable>
-    </Animated.View>
+    </View>
   );
 });
 

@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react';
 import { View, Image, StyleSheet, TouchableOpacity, Text, Alert } from 'react-native';
-import Animated, { FadeIn, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
 import { PhotoData } from '@/features/survey/types';
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 interface PhotoCardProps {
   photo: PhotoData;
@@ -17,18 +17,16 @@ interface PhotoCardProps {
 
 export const PhotoCard = React.memo(function PhotoCard({ photo, index, onPress, onDelete }: PhotoCardProps) {
   const { colors, isDark } = useTheme();
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+
+  
 
   const handlePressIn = useCallback(() => {
-    scale.value = withSpring(0.95, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const handlePressOut = useCallback(() => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const handleDelete = useCallback(() => {
@@ -44,13 +42,13 @@ export const PhotoCard = React.memo(function PhotoCard({ photo, index, onPress, 
   });
 
   return (
-    <Animated.View entering={FadeIn.delay(index * 80).duration(300)}>
-      <AnimatedTouchable
+    <View>
+      <TouchableOpacity
         activeOpacity={1}
         onPress={() => onPress(photo)}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
-        style={[styles.container, { ...Shadows.sm }, animatedStyle]}
+        style={[styles.container, { ...Shadows.sm }]}
       >
         <Image source={{ uri: photo.uri }} style={styles.image} resizeMode="cover" />
         
@@ -73,8 +71,8 @@ export const PhotoCard = React.memo(function PhotoCard({ photo, index, onPress, 
           <Text style={styles.infoText}>{capturedTime}</Text>
           {photo.location && <Ionicons name="location" size={10} color="#ffffff" style={{ marginLeft: 4 }} />}
         </View>
-      </AnimatedTouchable>
-    </Animated.View>
+      </TouchableOpacity>
+    </View>
   );
 });
 

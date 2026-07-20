@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { ClipboardCheck, MapPin, Camera, Star } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -15,8 +15,8 @@ export const ProfileStats: React.FC<ProfileStatsProps> = ({ stats, delay = 0 }) 
   const { colors, isDark } = useTheme();
 
   const StatBox = ({ title, value, icon: Icon, color, boxDelay }: any) => (
-    <Animated.View 
-      entering={FadeInDown.delay(boxDelay).springify()}
+    <View 
+     
       style={[styles.statBox, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={[styles.iconWrapper, { backgroundColor: color + '15' }]}>
@@ -28,7 +28,7 @@ export const ProfileStats: React.FC<ProfileStatsProps> = ({ stats, delay = 0 }) 
       <Text style={[Typography.styles.caption, { color: colors.textSecondary, marginTop: 2 }]}>
         {title}
       </Text>
-    </Animated.View>
+    </View>
   );
 
   return (

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, Text, Modal, Pressable } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { LogOut } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Shadows, Radius } from '@/theme';
@@ -18,8 +18,8 @@ export const LogoutCard = () => {
 
   return (
     <View style={styles.container}>
-      <Animated.View 
-        entering={FadeInDown.delay(1100).springify()}
+      <View 
+       
         style={[styles.group, { ...Shadows.sm }]}
       >
         <SettingsRow 
@@ -31,7 +31,7 @@ export const LogoutCard = () => {
           isLast 
           onPress={() => setModalVisible(true)} 
         />
-      </Animated.View>
+      </View>
 
       <Modal
         animationType="fade"

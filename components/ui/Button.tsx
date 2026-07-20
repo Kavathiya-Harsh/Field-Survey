@@ -13,11 +13,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Typography, Radius, Shadows } from '@/theme';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+
 
 export interface ButtonProps extends PressableProps {
   title?: string;
@@ -48,11 +44,9 @@ export const Button = memo(function Button({
 }: ButtonProps) {
   const { colors } = useTheme();
 
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+
+  
 
   const handlePressIn = (e: any) => {
     if (variant === 'danger') {
@@ -60,12 +54,12 @@ export const Button = memo(function Button({
     } else {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
-    scale.value = withSpring(0.96, { damping: 15, stiffness: 300 });
+
     if (onPressIn) onPressIn(e);
   };
 
   const handlePressOut = (e: any) => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
     if (onPressOut) onPressOut(e);
   };
 
@@ -113,7 +107,7 @@ export const Button = memo(function Button({
   const isLarge = size === 'lg' || size === 'large';
 
   return (
-    <Animated.View style={[fullWidth ? { width: '100%' } : { alignSelf: 'flex-start' }, animatedStyle]}>
+    <View style={[fullWidth ? { width: '100%' } : { alignSelf: 'flex-start' }]}>
       <Pressable
         accessible={true}
         accessibilityRole="button"
@@ -156,7 +150,7 @@ export const Button = memo(function Button({
           </View>
         )}
       </Pressable>
-    </Animated.View>
+    </View>
   );
 });
 

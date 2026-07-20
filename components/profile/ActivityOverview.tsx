@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withTiming, Easing, withDelay } from 'react-native-reanimated';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,23 +16,11 @@ const WEEKLY_DATA = [
 
 function Bar({ value, label, index }: { value: number, label: string, index: number }) {
   const { colors } = useTheme();
-  const heightAnim = useSharedValue(0);
-
-  useEffect(() => {
-    heightAnim.value = withDelay(
-      500 + index * 100, 
-      withTiming(value * 100, { duration: 800, easing: Easing.out(Easing.exp) })
-    );
-  }, [value, index]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    height: `${heightAnim.value}%`,
-  }));
 
   return (
     <View style={styles.barColumn}>
       <View style={[styles.barTrack, { backgroundColor: colors.border }]}>
-        <Animated.View style={[styles.barFill, { backgroundColor: colors.primary }, animatedStyle]} />
+        <View style={[styles.barFill, { backgroundColor: colors.primary, height: `${value * 100}%` }]} />
       </View>
       <Text style={[Typography.styles.small, { color: colors.textSecondary, marginTop: Spacing.xs, fontSize: 10 }]}>{label}</Text>
     </View>
@@ -44,7 +31,7 @@ export function ActivityOverview() {
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.delay(300).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <Text style={[Typography.styles.h2, { color: colors.text, marginBottom: Spacing.md }]}>Activity Overview</Text>
       
       <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.md }]}>
@@ -67,7 +54,7 @@ export function ActivityOverview() {
           ))}
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

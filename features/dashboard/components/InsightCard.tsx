@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -22,7 +22,7 @@ export const InsightCard = React.memo(function InsightCard({ totalSurveys, compl
   if (totalSurveys === 0) insights.push('Create your first survey to start tracking your performance.');
 
   return (
-    <Animated.View entering={FadeInDown.delay(800).duration(400).springify()} style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', borderColor: isDark ? colors.border : '#F1F5F9', ...Shadows.sm }]}>
+    <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', borderColor: isDark ? colors.border : '#F1F5F9', ...Shadows.sm }]}>
       <View style={styles.headerRow}>
         <View style={[styles.iconCircle, { backgroundColor: '#8B5CF6' + '15' }]}>
           <Ionicons name="bulb-outline" size={18} color="#8B5CF6" />
@@ -36,7 +36,7 @@ export const InsightCard = React.memo(function InsightCard({ totalSurveys, compl
           <Text style={[styles.insightText, { color: colors.textSecondary }]}>{text}</Text>
         </View>
       ))}
-    </Animated.View>
+    </View>
   );
 });
 

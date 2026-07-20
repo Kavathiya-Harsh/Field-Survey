@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius } from '@/theme';
@@ -14,7 +14,7 @@ export const EmptyPhotoState = React.memo(function EmptyPhotoState({ onCamera, o
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.duration(400).springify()} style={[styles.container, { borderColor: colors.border, backgroundColor: isDark ? colors.surface : '#F8FAFC' }]}>
+    <View style={[styles.container, { borderColor: colors.border, backgroundColor: isDark ? colors.surface : '#F8FAFC' }]}>
       <View style={[styles.iconCircle, { backgroundColor: colors.primary + '12' }]}>
         <Ionicons name="images-outline" size={36} color={colors.primary} />
       </View>
@@ -42,7 +42,7 @@ export const EmptyPhotoState = React.memo(function EmptyPhotoState({ onCamera, o
           <Text style={[styles.actionBtnText, { color: colors.text }]}>Gallery</Text>
         </TouchableOpacity>
       </View>
-    </Animated.View>
+    </View>
   );
 });
 

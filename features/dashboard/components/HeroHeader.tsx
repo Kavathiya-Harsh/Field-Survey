@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Avatar } from '@/components/ui/Avatar';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -29,7 +29,7 @@ export const HeroHeader = React.memo(function HeroHeader({ userName, userRole, a
   });
 
   return (
-    <Animated.View entering={FadeInDown.duration(500).springify()} style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.topRow}>
         <View style={styles.profileRow}>
           <Avatar name={userName} source={avatarSource} size={52} style={styles.avatar} />
@@ -50,7 +50,7 @@ export const HeroHeader = React.memo(function HeroHeader({ userName, userRole, a
       </View>
 
       <Text style={[styles.date, { color: colors.textTertiary }]}>{currentDate}</Text>
-    </Animated.View>
+    </View>
   );
 });
 

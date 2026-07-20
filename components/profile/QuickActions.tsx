@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import Animated, { FadeInRight, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 interface ActionCardProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -17,27 +17,25 @@ interface ActionCardProps {
 
 function ActionCard({ icon, title, subtitle, color, delay }: ActionCardProps) {
   const { colors, isDark } = useTheme();
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+
+  
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.96, { damping: 15, stiffness: 300 });
+
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   };
 
   return (
-    <Animated.View entering={FadeInRight.delay(delay).duration(500).springify()}>
-      <AnimatedTouchable 
+    <View>
+      <TouchableOpacity 
         activeOpacity={0.9} 
         onPressIn={handlePressIn} 
         onPressOut={handlePressOut}
-        style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }, animatedStyle]}
+        style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
       >
         <View style={[styles.iconWrapper, { backgroundColor: color + '15' }]}>
           <Ionicons name={icon} size={24} color={color} />
@@ -47,8 +45,8 @@ function ActionCard({ icon, title, subtitle, color, delay }: ActionCardProps) {
           <Text style={[Typography.styles.caption, { color: colors.textSecondary }]}>{subtitle}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color={colors.textDisabled} />
-      </AnimatedTouchable>
-    </Animated.View>
+      </TouchableOpacity>
+    </View>
   );
 }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius } from '@/theme';
@@ -9,7 +9,7 @@ export function AppInfoCard() {
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.delay(700).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <View style={[styles.card, { backgroundColor: isDark ? colors.surface : 'transparent', borderWidth: isDark ? 0 : 1, borderColor: colors.border }]}>
         <View style={styles.header}>
           <Ionicons name="apps" size={24} color={colors.primary} />
@@ -39,7 +39,7 @@ export function AppInfoCard() {
           <TouchableOpacity><Text style={[Typography.styles.small, { color: colors.primary }]}>Licenses</Text></TouchableOpacity>
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

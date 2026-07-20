@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { View, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -16,26 +16,23 @@ export const HistorySearchBar = React.memo(function HistorySearchBar({ value, on
   const inputRef = useRef<TextInput>(null);
   const [isFocused, setIsFocused] = useState(false);
 
-  const borderScale = useSharedValue(0);
 
-  const animatedContainerStyle = useAnimatedStyle(() => ({
-    borderColor: isFocused ? colors.primary : (isDark ? colors.border : '#E2E8F0'),
-    transform: [{ scale: 1 + borderScale.value * 0.005 }],
-  }));
+
+  
 
   const handleFocus = () => {
     setIsFocused(true);
-    borderScale.value = withSpring(1, { damping: 15 });
+
   };
 
   const handleBlur = () => {
     setIsFocused(false);
-    borderScale.value = withSpring(0, { damping: 15 });
+
   };
 
   return (
-    <Animated.View
-      entering={FadeInDown.delay(100).duration(400).springify()}
+    <View
+     
       style={[
         styles.container,
         { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm },
@@ -67,7 +64,7 @@ export const HistorySearchBar = React.memo(function HistorySearchBar({ value, on
           </View>
         </TouchableOpacity>
       )}
-    </Animated.View>
+    </View>
   );
 });
 

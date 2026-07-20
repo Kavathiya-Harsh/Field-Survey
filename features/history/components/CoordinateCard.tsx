@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Compass, Copy } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -20,8 +20,8 @@ export const CoordinateCard: React.FC<CoordinateCardProps> = ({ latitude, longit
   };
 
   return (
-    <Animated.View 
-      entering={FadeInDown.delay(delay).springify()}
+    <View 
+     
       style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={styles.header}>
@@ -48,7 +48,7 @@ export const CoordinateCard: React.FC<CoordinateCardProps> = ({ latitude, longit
           </Text>
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

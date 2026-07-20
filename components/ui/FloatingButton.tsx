@@ -4,7 +4,7 @@ import { StyleSheet, TouchableOpacity, ViewStyle, StyleProp } from 'react-native
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Shadows } from '@/theme';
-import Animated, { ZoomIn, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+
 
 export interface FloatingButtonProps {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -16,34 +16,30 @@ export interface FloatingButtonProps {
 export const FloatingButton = memo(function FloatingButton({ icon = 'add', onPress, style, color }: FloatingButtonProps) {
   const { colors } = useTheme();
   
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }]
-  }));
+
+  
 
   const handlePressIn = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    scale.value = withSpring(0.9, { damping: 15, stiffness: 300 });
+
   };
   
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   };
 
   return (
-    <Animated.View 
-      entering={ZoomIn.duration(400).springify().damping(12)}
+    <View 
+     
       style={[
         styles.container,
         style
       ]}
     >
-      <Animated.View style={[
+      <View style={[
         { flex: 1, borderRadius: 28, backgroundColor: color || colors.primary },
-        Shadows.md,
-        animatedStyle
-      ]}>
+        Shadows.md]}>
         <TouchableOpacity
           accessible={true}
           accessibilityRole="button"
@@ -56,8 +52,8 @@ export const FloatingButton = memo(function FloatingButton({ icon = 'add', onPre
         >
           <Ionicons name={icon} size={28} color="#ffffff" />
         </TouchableOpacity>
-      </Animated.View>
-    </Animated.View>
+      </View>
+    </View>
   );
 });
 

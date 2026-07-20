@@ -1,12 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-  withSequence,
-} from 'react-native-reanimated';
 import { useTheme } from '@/hooks/useTheme';
 import { Radius } from '@/theme';
 
@@ -19,25 +12,9 @@ export interface SkeletonProps {
 
 export function Skeleton({ width = '100%', height = 20, borderRadius = Radius.md, style }: SkeletonProps) {
   const { colors } = useTheme();
-  const opacity = useSharedValue(0.5);
-
-  useEffect(() => {
-    opacity.value = withRepeat(
-      withSequence(
-        withTiming(1, { duration: 1000 }),
-        withTiming(0.5, { duration: 1000 })
-      ),
-      -1, // infinite
-      true // reverse
-    );
-  }, []);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
 
   return (
-    <Animated.View
+    <View
       style={[
         styles.skeleton,
         {
@@ -45,8 +22,8 @@ export function Skeleton({ width = '100%', height = 20, borderRadius = Radius.md
           height: height as any,
           borderRadius,
           backgroundColor: colors.border,
+          opacity: 0.5,
         },
-        animatedStyle,
         style,
       ]}
     />

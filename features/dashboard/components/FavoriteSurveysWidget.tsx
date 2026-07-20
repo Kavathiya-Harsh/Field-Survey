@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { View, StyleSheet, ScrollView, Text, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { useRouter } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Typography, Shadows } from '@/theme';
@@ -26,7 +26,7 @@ export const FavoriteSurveysWidget: React.FC<FavoriteSurveysWidgetProps> = ({ de
   if (recentFavorites.length === 0) return null;
 
   return (
-    <Animated.View entering={FadeInDown.delay(delay).duration(400).springify()} style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <Ionicons name="star" size={20} color="#F59E0B" style={{ marginRight: 6 }} />
@@ -73,7 +73,7 @@ export const FavoriteSurveysWidget: React.FC<FavoriteSurveysWidgetProps> = ({ de
           </TouchableOpacity>
         ))}
       </ScrollView>
-    </Animated.View>
+    </View>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { FileText, MapPin, CheckCircle, UploadCloud, Edit, Star } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -40,8 +40,8 @@ export const RecentActivity = () => {
         Recent Activity
       </Text>
       
-      <Animated.View 
-        entering={FadeInDown.delay(600).springify()}
+      <View 
+       
         style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
       >
         {activity.slice(0, 5).map((item, index) => {
@@ -73,7 +73,7 @@ export const RecentActivity = () => {
             </View>
           );
         })}
-      </Animated.View>
+      </View>
     </View>
   );
 };

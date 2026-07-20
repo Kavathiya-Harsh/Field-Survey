@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Image, Modal, TouchableOpacity, Text, Dimensions, FlatList, StatusBar } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { Spacing, Radius } from '@/theme';
 import { PhotoData } from '@/features/survey/types';

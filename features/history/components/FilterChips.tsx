@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { ScrollView, TouchableOpacity, Text, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius } from '@/theme';
@@ -27,26 +27,24 @@ const CHIPS: ChipData[] = [
   { label: 'Low', value: 'low', icon: 'information-circle-outline' },
 ];
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 function Chip({ chip, isActive, onPress }: { chip: ChipData; isActive: boolean; onPress: () => void }) {
   const { colors } = useTheme();
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+
+  
 
   const handlePressIn = useCallback(() => {
-    scale.value = withSpring(0.93, { damping: 15, stiffness: 300 });
+
   }, []);
 
   const handlePressOut = useCallback(() => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   }, []);
 
   return (
-    <AnimatedTouchable
+    <TouchableOpacity
       activeOpacity={0.8}
       onPress={onPress}
       onPressIn={handlePressIn}
@@ -69,13 +67,13 @@ function Chip({ chip, isActive, onPress }: { chip: ChipData; isActive: boolean; 
       <Text style={[styles.chipLabel, { color: isActive ? '#ffffff' : colors.textSecondary }]}>
         {chip.label}
       </Text>
-    </AnimatedTouchable>
+    </TouchableOpacity>
   );
 }
 
 export const FilterChips = React.memo(function FilterChips({ activeFilter, onFilterChange }: FilterChipsProps) {
   return (
-    <Animated.View entering={FadeInDown.delay(200).duration(400).springify()}>
+    <View>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -90,7 +88,7 @@ export const FilterChips = React.memo(function FilterChips({ activeFilter, onFil
           />
         ))}
       </ScrollView>
-    </Animated.View>
+    </View>
   );
 });
 

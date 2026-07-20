@@ -1,11 +1,11 @@
 import React, { useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 interface QuickAction {
   id: string;
@@ -22,33 +22,33 @@ interface QuickActionsProps {
 
 function ActionTile({ action, delay }: { action: QuickAction; delay: number }) {
   const { colors, isDark } = useTheme();
-  const scale = useSharedValue(1);
-  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+
+  
 
   const handlePressIn = useCallback(() => {
-    scale.value = withSpring(0.93, { damping: 15, stiffness: 300 });
+
   }, []);
 
   const handlePressOut = useCallback(() => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   }, []);
 
   return (
-    <Animated.View entering={FadeInDown.delay(delay).duration(400).springify()}>
-      <AnimatedTouchable
+    <View>
+      <TouchableOpacity
         activeOpacity={0.9}
         onPress={action.onPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
-        style={[styles.tile, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }, animatedStyle]}
+        style={[styles.tile, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
       >
         <View style={[styles.iconCircle, { backgroundColor: action.color + '12' }]}>
           <Ionicons name={action.icon} size={24} color={action.color} />
         </View>
         <Text style={[styles.tileLabel, { color: colors.text }]}>{action.label}</Text>
         <Text style={[styles.tileSub, { color: colors.textTertiary }]}>{action.subtitle}</Text>
-      </AnimatedTouchable>
-    </Animated.View>
+      </TouchableOpacity>
+    </View>
   );
 }
 

@@ -1,6 +1,6 @@
 import React, { useRef, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Swipeable } from 'react-native-gesture-handler';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
@@ -10,7 +10,7 @@ import { StatusBadge } from '@/features/history/components/StatusBadge';
 import { PriorityBadge } from '@/features/history/components/PriorityBadge';
 import * as Haptics from 'expo-haptics';
 
-const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
+
 
 interface FavoriteSurveyCardProps {
   item: Survey;
@@ -35,18 +35,16 @@ export const FavoriteSurveyCard = React.memo(function FavoriteSurveyCard({
 }: FavoriteSurveyCardProps) {
   const { colors, isDark } = useTheme();
   const swipeableRef = useRef<Swipeable>(null);
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+
+  
 
   const handlePressIn = useCallback(() => {
-    scale.value = withSpring(0.97, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const handlePressOut = useCallback(() => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 400 });
+
   }, []);
 
   const renderRightActions = useCallback(() => (
@@ -88,7 +86,7 @@ export const FavoriteSurveyCard = React.memo(function FavoriteSurveyCard({
   const coverImage = item.photos && item.photos.length > 0 ? item.photos[0].uri : null;
 
   return (
-    <Animated.View entering={FadeInDown.delay(Math.min(index * 50, 300)).duration(400).springify().damping(16)}>
+    <View>
       <Swipeable
         ref={swipeableRef}
         renderLeftActions={renderLeftActions}
@@ -100,7 +98,7 @@ export const FavoriteSurveyCard = React.memo(function FavoriteSurveyCard({
         overshootLeft={false}
         overshootRight={false}
       >
-        <AnimatedTouchable
+        <TouchableOpacity
           activeOpacity={1}
           onPress={() => onPress(item)}
           onLongPress={() => {
@@ -185,9 +183,9 @@ export const FavoriteSurveyCard = React.memo(function FavoriteSurveyCard({
               <Text style={[styles.dateText, { color: colors.textTertiary }]}>{formattedDate}</Text>
             </View>
           </View>
-        </AnimatedTouchable>
+        </TouchableOpacity>
       </Swipeable>
-    </Animated.View>
+    </View>
   );
 });
 

@@ -1,10 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
-} from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius } from '@/theme';
@@ -21,26 +17,24 @@ interface DrawerItemProps {
 export function DrawerItem({ label, iconName, isActive, onPress, hasChevron, badge }: DrawerItemProps) {
   const { colors } = useTheme();
   
-  const scale = useSharedValue(1);
+
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.97, { damping: 15, stiffness: 200 });
+
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 200 });
+
   };
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+  
 
   const activeColor = isActive ? colors.primary : colors.text;
   const activeIconColor = isActive ? colors.primary : colors.textTertiary;
   const backgroundColor = isActive ? colors.primary + '15' : 'transparent';
 
   return (
-    <Animated.View style={[animatedStyle, { marginHorizontal: Spacing.md, marginBottom: 2 }]}>
+    <View style={[animatedStyle, { marginHorizontal: Spacing.md, marginBottom: 2 }]}>
       <Pressable
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
@@ -69,7 +63,7 @@ export function DrawerItem({ label, iconName, isActive, onPress, hasChevron, bad
           <Ionicons name="chevron-forward" size={18} color={activeIconColor} opacity={0.5} />
         )}
       </Pressable>
-    </Animated.View>
+    </View>
   );
 }
 

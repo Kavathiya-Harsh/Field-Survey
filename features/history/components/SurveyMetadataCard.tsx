@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { FileText } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -17,8 +17,8 @@ export const SurveyMetadataCard: React.FC<SurveyMetadataCardProps> = ({ surveyId
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View 
-      entering={FadeInDown.delay(delay).springify()}
+    <View 
+     
       style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={styles.header}>
@@ -53,7 +53,7 @@ export const SurveyMetadataCard: React.FC<SurveyMetadataCardProps> = ({ surveyId
           {surveyId}
         </Text>
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

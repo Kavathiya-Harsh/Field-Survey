@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius } from '@/theme';
@@ -71,7 +71,7 @@ export function PhotoSection({ photos: externalPhotos, onPhotosChange }: PhotoSe
   const hasPhotos = photos.length > 0;
 
   return (
-    <Animated.View entering={FadeInUp.duration(400).delay(300)}>
+    <View>
       <View style={styles.sectionHeader}>
         <View>
           <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Survey Photos</Text>
@@ -151,7 +151,7 @@ export function PhotoSection({ photos: externalPhotos, onPhotosChange }: PhotoSe
           if (photos.length <= 1) setPreviewVisible(false);
         }}
       />
-    </Animated.View>
+    </View>
   );
 }
 

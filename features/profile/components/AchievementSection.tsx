@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text, ScrollView } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Award, Star, MapPin, Camera, Activity } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -37,9 +37,9 @@ export const AchievementSection = () => {
           const badgeColor = isCompleted ? colors.warning : colors.border;
           
           return (
-            <Animated.View
+            <View
               key={item.id}
-              entering={FadeInDown.delay(index * 100).springify()}
+             
               style={[styles.badgeCard, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
             >
               <View style={[styles.iconWrapper, { borderColor: badgeColor, backgroundColor: isCompleted ? badgeColor + '15' : colors.background }]}>
@@ -55,7 +55,7 @@ export const AchievementSection = () => {
               <Text style={[Typography.styles.caption, { color: colors.textTertiary, marginTop: 4, fontSize: 10 }]}>
                 {item.progress} / {item.maxProgress}
               </Text>
-            </Animated.View>
+            </View>
           );
         })}
       </ScrollView>

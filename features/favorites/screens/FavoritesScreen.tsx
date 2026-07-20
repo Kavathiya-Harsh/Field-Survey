@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { View, StyleSheet, FlatList, KeyboardAvoidingView, Platform, Text, ToastAndroid, Alert } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { useRouter, useNavigation } from 'expo-router';
 import { DrawerActions } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -111,11 +111,11 @@ export default function FavoritesScreen() {
     <View style={styles.listHeader}>
       <FavoritesHeader totalCount={favoriteCount} onRefresh={() => {}} />
       {favoriteCount > 0 && (
-        <Animated.View entering={FadeInDown.delay(100).duration(400).springify()}>
+        <View>
           <FavoriteStats stats={stats} />
           <FavoriteSearch value={searchQuery} onChangeText={setSearchQuery} />
           <FavoriteFilterChips filters={FILTERS} activeFilter={activeFilter} onSelectFilter={setActiveFilter} />
-        </Animated.View>
+        </View>
       )}
     </View>
   ), [favoriteCount, stats, searchQuery, activeFilter]);

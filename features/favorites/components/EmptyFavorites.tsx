@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Star } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing } from '@/theme';
@@ -12,7 +12,7 @@ export const EmptyFavorites = () => {
   const router = useRouter();
 
   return (
-    <Animated.View entering={FadeInDown.duration(500).springify()} style={styles.container}>
+    <View style={styles.container}>
       <View style={[styles.iconContainer, { backgroundColor: colors.primary + '10' }]}>
         <Star size={48} color={colors.primary} />
       </View>
@@ -27,7 +27,7 @@ export const EmptyFavorites = () => {
         onPress={() => router.push('/history')}
         fullWidth
       />
-    </Animated.View>
+    </View>
   );
 };
 

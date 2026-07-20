@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -22,7 +22,7 @@ function StatCard({ icon, title, value, trend, trendUp = true, color, delay }: S
   const { colors, isDark } = useTheme();
   
   return (
-    <Animated.View entering={FadeInDown.delay(delay).duration(400).springify()} style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
+    <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
       <View style={styles.cardHeader}>
         <View style={[styles.iconWrapper, { backgroundColor: color + '15' }]}>
           <Ionicons name={icon} size={18} color={color} />
@@ -34,7 +34,7 @@ function StatCard({ icon, title, value, trend, trendUp = true, color, delay }: S
       </View>
       <Text style={[Typography.styles.display, { color: colors.text, marginVertical: Spacing.xs, fontSize: 28 }]}>{value}</Text>
       <Text style={[Typography.styles.caption, { color: colors.textSecondary }]}>{title}</Text>
-    </Animated.View>
+    </View>
   );
 }
 

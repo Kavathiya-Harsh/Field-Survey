@@ -1,14 +1,14 @@
 import React from 'react';
 import { View, StyleSheet, Text, ScrollView, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+
 import { MapPin, ChevronRight, Navigation } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 import { useLocationStore } from '@/features/location/store/locationStore';
 import { MiniMapPreview } from '@/features/history/components/MiniMapPreview';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 
 export const SavedLocationSection = () => {
   const { colors, isDark } = useTheme();
@@ -35,9 +35,9 @@ export const SavedLocationSection = () => {
         contentContainerStyle={styles.scrollContent}
       >
         {locations.slice(0, 5).map((loc, index) => (
-          <AnimatedPressable
+          <TouchableOpacity
             key={index}
-            entering={FadeInRight.delay(index * 100).springify()}
+           
             style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
           >
             <View style={styles.mapWrapper}>
@@ -59,7 +59,7 @@ export const SavedLocationSection = () => {
                 </Text>
               </View>
             </View>
-          </AnimatedPressable>
+          </TouchableOpacity>
         ))}
       </ScrollView>
     </View>

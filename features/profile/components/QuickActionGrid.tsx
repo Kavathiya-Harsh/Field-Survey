@@ -1,37 +1,33 @@
 import React from 'react';
 import { View, StyleSheet, Text, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInDown, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+
 import { Edit3, Star, Clock, MapPin, Camera, FileDown, Shield, Settings } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 
 const ActionCard = ({ icon: Icon, title, description, onPress, color, delay }: any) => {
   const { colors, isDark } = useTheme();
-  const scale = useSharedValue(1);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }]
-  }));
+
+  
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.95, { damping: 15, stiffness: 300 });
+
   };
 
   const handlePressOut = () => {
-    scale.value = withSpring(1, { damping: 15, stiffness: 300 });
+
   };
 
   return (
-    <Animated.View entering={FadeInDown.delay(delay).springify()}>
-      <AnimatedPressable
+    <View>
+      <TouchableOpacity
         style={[
           styles.actionCard,
-          { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm },
-          animatedStyle
-        ]}
+          { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
         onPress={onPress}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
@@ -45,8 +41,8 @@ const ActionCard = ({ icon: Icon, title, description, onPress, color, delay }: a
         <Text style={[Typography.styles.caption, { color: colors.textSecondary, marginTop: 2 }]} numberOfLines={1}>
           {description}
         </Text>
-      </AnimatedPressable>
-    </Animated.View>
+      </TouchableOpacity>
+    </View>
   );
 };
 

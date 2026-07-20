@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Text, Image, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Camera, CheckCircle2, Shield, Edit2 } from 'lucide-react-native';
-import Animated, { FadeInDown, FadeIn, interpolate, Extrapolation } from 'react-native-reanimated';
+
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 import { UserProfile } from '../types';
@@ -37,17 +37,17 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({ profile, scrollY, onEd
 
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.gradientContainer, headerStyle]}>
+      <View style={[styles.gradientContainer, headerStyle]}>
         <LinearGradient
           colors={[colors.primary, isDark ? colors.primaryContainer : colors.primaryLight]}
           style={styles.gradient}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
         />
-      </Animated.View>
+      </View>
 
-      <Animated.View 
-        entering={FadeInDown.duration(700).springify().damping(14).stiffness(120)}
+      <View 
+       
         style={[styles.card, { backgroundColor: colors.surface, ...Shadows.lg }]}
       >
         <View style={styles.avatarContainer}>
@@ -113,7 +113,7 @@ export const ProfileHero: React.FC<ProfileHeroProps> = ({ profile, scrollY, onEd
             )}
           </View>
         </View>
-      </Animated.View>
+      </View>
     </View>
   );
 };

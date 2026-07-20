@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -22,7 +22,7 @@ function SurveyRow({ survey, index, onPress }: { survey: Survey; index: number; 
   const dateStr = new Date(survey.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
   return (
-    <Animated.View entering={FadeInDown.delay(500 + index * 80).duration(400).springify()}>
+    <View>
       <TouchableOpacity
         activeOpacity={0.7}
         onPress={onPress}
@@ -52,7 +52,7 @@ function SurveyRow({ survey, index, onPress }: { survey: Survey; index: number; 
 
         <Ionicons name="chevron-forward" size={18} color={colors.textDisabled} />
       </TouchableOpacity>
-    </Animated.View>
+    </View>
   );
 }
 

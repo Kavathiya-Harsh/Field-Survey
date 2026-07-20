@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -20,7 +20,7 @@ export const SafetyTipCard = React.memo(function SafetyTipCard() {
   const tip = TIPS[dayIndex];
 
   return (
-    <Animated.View entering={FadeInDown.delay(900).duration(400).springify()} style={[styles.card, { backgroundColor: isDark ? '#0F766E15' : '#F0FDFA', borderColor: isDark ? '#0F766E30' : '#CCFBF1' }]}>
+    <View style={[styles.card, { backgroundColor: isDark ? '#0F766E15' : '#F0FDFA', borderColor: isDark ? '#0F766E30' : '#CCFBF1' }]}>
       <View style={styles.row}>
         <View style={[styles.iconCircle, { backgroundColor: '#0F766E20' }]}>
           <Ionicons name={tip.icon} size={20} color="#0F766E" />
@@ -30,7 +30,7 @@ export const SafetyTipCard = React.memo(function SafetyTipCard() {
           <Text style={[styles.tipText, { color: isDark ? '#5EEAD4' : '#134E4A' }]}>{tip.text}</Text>
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 });
 

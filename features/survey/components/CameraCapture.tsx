@@ -1,7 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, StatusBar, Alert } from 'react-native';
 import { CameraView, useCameraPermissions, CameraType } from 'expo-camera';
-import Animated, { FadeIn, FadeOut, useSharedValue, useAnimatedStyle, withSequence, withTiming } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius } from '@/theme';
@@ -23,21 +22,9 @@ export function CameraCapture({ visible, onCapture, onClose }: CameraCaptureProp
   const [isCapturing, setIsCapturing] = useState(false);
   const cameraRef = useRef<CameraView>(null);
 
-  // Capture flash animation
-  const flashOpacity = useSharedValue(0);
-  const flashStyle = useAnimatedStyle(() => ({
-    opacity: flashOpacity.value,
-  }));
-
   const handleCapture = useCallback(async () => {
     if (!cameraRef.current || isCapturing) return;
     setIsCapturing(true);
-
-    // Flash animation
-    flashOpacity.value = withSequence(
-      withTiming(1, { duration: 50 }),
-      withTiming(0, { duration: 200 })
-    );
 
     try {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.8 });
@@ -145,7 +132,7 @@ export function CameraCapture({ visible, onCapture, onClose }: CameraCaptureProp
       )}
 
       {/* Capture Flash */}
-      <Animated.View style={[styles.captureFlash, flashStyle]} pointerEvents="none" />
+
 
       {/* Top Controls */}
       <View style={styles.topBar}>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -25,8 +25,8 @@ function MiniCard({ icon, label, value, color, delay }: MiniCardProps) {
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View
-      entering={FadeInDown.delay(delay).duration(400).springify()}
+    <View
+     
       style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={[styles.iconDot, { backgroundColor: color + '15' }]}>
@@ -34,7 +34,7 @@ function MiniCard({ icon, label, value, color, delay }: MiniCardProps) {
       </View>
       <Text style={[styles.value, { color: colors.text }]}>{value}</Text>
       <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
-    </Animated.View>
+    </View>
   );
 }
 

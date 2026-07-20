@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Appearance } from 'react-native';
-import Animated, { FadeInDown, useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -12,10 +12,10 @@ export function ThemeSelector() {
   
   // Determine initial state based on current theme, assuming no strict system preference stored yet.
   const [selectedIndex, setSelectedIndex] = useState(isDark ? 2 : 1);
-  const slideAnim = useSharedValue(selectedIndex);
+
 
   useEffect(() => {
-    slideAnim.value = withSpring(selectedIndex, { damping: 15, stiffness: 300 });
+
     
     // Simulate Theme Switch
     if (selectedIndex === 1 && isDark) {
@@ -33,11 +33,11 @@ export function ThemeSelector() {
   });
 
   return (
-    <Animated.View entering={FadeInDown.delay(600).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <Text style={[Typography.styles.h2, { color: colors.text, marginBottom: Spacing.md }]}>Appearance</Text>
       
       <View style={[styles.controlBg, { backgroundColor: isDark ? colors.surface : '#E2E8F0' }]}>
-        <Animated.View 
+        <View 
           style={[
             styles.slider, 
             { backgroundColor: isDark ? colors.border : '#ffffff', ...Shadows.sm }, 
@@ -61,7 +61,7 @@ export function ThemeSelector() {
           );
         })}
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Typography } from '@/theme';
@@ -14,7 +14,7 @@ export const FavoritesHeader = ({ totalCount, onRefresh }: FavoritesHeaderProps)
   const { colors } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.duration(400).springify().damping(16)} style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.textContainer}>
         <View style={styles.titleRow}>
           <Text style={[Typography.styles.hero, { color: colors.text, marginBottom: 8 }]}>
@@ -32,7 +32,7 @@ export const FavoritesHeader = ({ totalCount, onRefresh }: FavoritesHeaderProps)
           </TouchableOpacity>
         )}
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, StyleSheet, Text, ScrollView, Pressable, Image } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+
 import { Star, ChevronRight, Clock } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 import { useFavoritesStore } from '@/features/favorites/store/favorites.store';
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 
 export const FavoriteSurveySection = () => {
   const { colors, isDark } = useTheme();
@@ -34,9 +34,9 @@ export const FavoriteSurveySection = () => {
         contentContainerStyle={styles.scrollContent}
       >
         {favorites.slice(0, 5).map((survey, index) => (
-          <AnimatedPressable
+          <TouchableOpacity
             key={survey.id}
-            entering={FadeInRight.delay(index * 100).springify()}
+           
             style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
             onPress={() => router.push(`/(drawer)/survey/${survey.id}`)}
           >
@@ -61,7 +61,7 @@ export const FavoriteSurveySection = () => {
                 </Text>
               </View>
             </View>
-          </AnimatedPressable>
+          </TouchableOpacity>
         ))}
       </ScrollView>
     </View>

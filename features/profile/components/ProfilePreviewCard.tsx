@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text, Image } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Mail, Phone, MapPin, Briefcase } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -29,7 +29,7 @@ export const ProfilePreviewCard: React.FC<ProfilePreviewCardProps> = ({ values }
   };
 
   return (
-    <Animated.View entering={FadeInDown.duration(400).springify()} style={styles.container}>
+    <View style={styles.container}>
       <Text style={[Typography.styles.label, { color: colors.textSecondary, marginBottom: Spacing.sm }]}>
         Live Preview
       </Text>
@@ -65,7 +65,7 @@ export const ProfilePreviewCard: React.FC<ProfilePreviewCardProps> = ({ values }
           <InfoItem icon={Briefcase} text={values.department} />
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

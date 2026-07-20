@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
 
@@ -38,9 +38,9 @@ export const FavoriteStats = ({ stats }: FavoriteStatsProps) => {
         contentContainerStyle={styles.scrollContent}
       >
         {data.map((item, index) => (
-          <Animated.View
+          <View
             key={item.label}
-            entering={FadeInRight.delay(index * 100).duration(400).springify()}
+           
             style={[
               styles.card,
               {
@@ -52,7 +52,7 @@ export const FavoriteStats = ({ stats }: FavoriteStatsProps) => {
           >
             <Text style={[styles.value, { color: item.color }]}>{item.value}</Text>
             <Text style={[styles.label, { color: colors.textSecondary }]}>{item.label}</Text>
-          </Animated.View>
+          </View>
         ))}
       </ScrollView>
     </View>

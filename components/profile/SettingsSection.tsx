@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, Switch, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -50,7 +50,7 @@ export function SettingsSection() {
   const [locationEnabled, setLocationEnabled] = useState(true);
 
   return (
-    <Animated.View entering={FadeInDown.delay(500).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <Text style={[Typography.styles.h2, { color: colors.text, marginBottom: Spacing.md }]}>Account Settings</Text>
       
       <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.md }]}>
@@ -75,7 +75,7 @@ export function SettingsSection() {
           isLast color={colors.textSecondary} 
         />
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

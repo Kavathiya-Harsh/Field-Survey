@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, Pressable } from 'react-native';
-import Animated, { FadeIn, SlideInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -54,11 +54,11 @@ export const ActionBottomSheet = React.memo(function ActionBottomSheet({
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose}>
-        <Animated.View entering={FadeIn.duration(200)} style={styles.backdropBg} />
+        <View style={styles.backdropBg} />
       </Pressable>
 
-      <Animated.View
-        entering={SlideInDown.duration(350).springify().damping(18)}
+      <View
+       
         style={[styles.sheet, { backgroundColor: isDark ? colors.surface : '#ffffff' }]}
       >
         {/* Survey Info Header */}
@@ -85,7 +85,7 @@ export const ActionBottomSheet = React.memo(function ActionBottomSheet({
         >
           <Text style={[styles.cancelText, { color: colors.text }]}>Cancel</Text>
         </TouchableOpacity>
-      </Animated.View>
+      </View>
     </Modal>
   );
 });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text, Pressable } from 'react-native';
+import { View, StyleSheet, Text, Pressable, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
-import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing } from '@/theme';
@@ -33,14 +33,6 @@ export const ProfileScreen = () => {
   const profile = useProfileStore((state) => state.profile);
   const stats = useProfileStats();
 
-  // Scroll Animation
-  const scrollY = useSharedValue(0);
-  const scrollHandler = useAnimatedScrollHandler({
-    onScroll: (event) => {
-      scrollY.value = event.contentOffset.y;
-    },
-  });
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       
@@ -56,15 +48,12 @@ export const ProfileScreen = () => {
         {/* We can place additional header icons here like search or notification bell if needed */}
       </View>
 
-      <Animated.ScrollView 
+      <ScrollView 
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
-        onScroll={scrollHandler}
-        scrollEventThrottle={16}
       >
         <ProfileHero 
           profile={profile} 
-          scrollY={scrollY}
           onEditProfile={() => router.push('/edit-profile')}
           onEditPhoto={() => {}}
         />
@@ -93,7 +82,7 @@ export const ProfileScreen = () => {
         
         <LogoutCard />
 
-      </Animated.ScrollView>
+      </ScrollView>
     </View>
   );
 };

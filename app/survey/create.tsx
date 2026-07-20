@@ -6,7 +6,7 @@ import * as Clipboard from 'expo-clipboard';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, Controller } from 'react-hook-form';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Animated, { FadeInUp, Layout } from 'react-native-reanimated';
+
 import { LinearGradient } from 'expo-linear-gradient';
 import { PhotoSection } from '@/features/survey/components/PhotoSection';
 
@@ -117,7 +117,7 @@ export default function CreateSurveyScreen() {
           showsVerticalScrollIndicator={false}
         >
           {/* Basic Info Section */}
-          <Animated.View entering={FadeInUp.duration(400).delay(100)}>
+          <View>
             <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Basic Information</Text>
             <Card style={styles.cardSection} elevated={false}>
               <Controller
@@ -180,10 +180,10 @@ export default function CreateSurveyScreen() {
                 )}
               />
             </Card>
-          </Animated.View>
+          </View>
 
           {/* Details Section */}
-          <Animated.View entering={FadeInUp.duration(400).delay(200)}>
+          <View>
             <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Schedule & Priority</Text>
             <Card style={styles.cardSection} elevated={false}>
               <Controller
@@ -253,7 +253,7 @@ export default function CreateSurveyScreen() {
                 )}
               />
             </Card>
-          </Animated.View>
+          </View>
 
           {/* Photo Section */}
           <PhotoSection
@@ -262,7 +262,7 @@ export default function CreateSurveyScreen() {
           />
 
           {/* Attachments Section */}
-          <Animated.View entering={FadeInUp.duration(400).delay(300)}>
+          <View>
             <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>Attachments & Notes</Text>
             <Card style={styles.cardSection} elevated={false}>
               
@@ -325,7 +325,7 @@ export default function CreateSurveyScreen() {
                 )}
               />
             </Card>
-          </Animated.View>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
 

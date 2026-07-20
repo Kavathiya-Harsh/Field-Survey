@@ -11,7 +11,7 @@ import * as Clipboard from 'expo-clipboard';
 import { Toast } from '@/components/ui/Toast';
 import { MiniMapPreview } from '@/features/history/components/MiniMapPreview';
 import { LinearGradient } from 'expo-linear-gradient';
-import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
+
 
 export default function SurveyDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -52,7 +52,7 @@ export default function SurveyDetailsScreen() {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
         {/* HERO IMAGE HEADER */}
-        <Animated.View entering={FadeIn.duration(400)}>
+        <View>
           {coverPhoto ? (
             <ImageBackground source={{ uri: coverPhoto.uri }} style={{ width: '100%', height: 280 }}>
               <LinearGradient colors={['rgba(0,0,0,0.5)', 'transparent', 'rgba(0,0,0,0.8)']} style={StyleSheet.absoluteFillObject} />
@@ -106,9 +106,9 @@ export default function SurveyDetailsScreen() {
               </View>
             </View>
           )}
-        </Animated.View>
+        </View>
 
-        <Animated.View entering={FadeInUp.delay(200).duration(400).springify()} style={styles.content}>
+        <View style={styles.content}>
           {/* LOCATION SECTION */}
           {survey.location && (
             <View style={styles.section}>
@@ -196,7 +196,7 @@ export default function SurveyDetailsScreen() {
             </View>
           )}
 
-        </Animated.View>
+        </View>
       </ScrollView>
 
       {/* FIXED BOTTOM ACTIONS */}

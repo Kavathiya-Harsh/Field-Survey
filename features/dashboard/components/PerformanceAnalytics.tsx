@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -26,7 +26,7 @@ function MiniStat({ icon, label, value, trend, color, delay }: {
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.delay(delay).duration(400).springify()} style={[styles.miniCard, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
+    <View style={[styles.miniCard, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
       <View style={styles.miniTop}>
         <View style={[styles.miniIcon, { backgroundColor: color + '12' }]}>
           <Ionicons name={icon} size={16} color={color} />
@@ -39,7 +39,7 @@ function MiniStat({ icon, label, value, trend, color, delay }: {
       </View>
       <Text style={[styles.miniValue, { color: colors.text }]}>{value}</Text>
       <Text style={[styles.miniLabel, { color: colors.textTertiary }]}>{label}</Text>
-    </Animated.View>
+    </View>
   );
 }
 

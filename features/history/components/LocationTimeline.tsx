@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { MapPin, FileText, Activity } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -16,8 +16,8 @@ export const LocationTimeline: React.FC<LocationTimelineProps> = ({ locationCapt
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View 
-      entering={FadeInDown.delay(delay).springify()}
+    <View 
+     
       style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={styles.header}>
@@ -74,7 +74,7 @@ export const LocationTimeline: React.FC<LocationTimelineProps> = ({ locationCapt
           </View>
         </View>
       )}
-    </Animated.View>
+    </View>
   );
 };
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -35,7 +35,7 @@ export function PersonalInfoCard() {
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInDown.delay(400).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <Text style={[Typography.styles.h2, { color: colors.text, marginBottom: Spacing.md }]}>Personal Information</Text>
       
       <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.md }]}>
@@ -48,7 +48,7 @@ export function PersonalInfoCard() {
         <InfoRow icon="library-outline" title="College" value="ABC Institute of Technology" />
         <InfoRow icon="location-outline" title="Address" value="123 Tech Park, Innovation Hub" isLast />
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

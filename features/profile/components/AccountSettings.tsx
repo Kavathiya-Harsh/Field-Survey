@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { User, Bell, Globe, Palette, Database } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Shadows } from '@/theme';
@@ -15,8 +15,8 @@ export const AccountSettings = () => {
         Account Settings
       </Text>
       
-      <Animated.View 
-        entering={FadeInDown.delay(800).springify()}
+      <View 
+       
         style={[styles.group, { ...Shadows.sm }]}
       >
         <SettingsRow icon={User} title="Edit Profile" description="Update your personal details" isFirst onPress={() => {}} />
@@ -24,7 +24,7 @@ export const AccountSettings = () => {
         <SettingsRow icon={Globe} title="Language" description="English (US)" onPress={() => {}} />
         <SettingsRow icon={Palette} title="Appearance" description="System Default" onPress={() => {}} />
         <SettingsRow icon={Database} title="Storage & Data" description="Manage sync settings" isLast onPress={() => {}} />
-      </Animated.View>
+      </View>
     </View>
   );
 };

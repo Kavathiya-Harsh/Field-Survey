@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useSurveyStore } from '@/store/survey.store';
 import { useLocationStore } from '@/features/location/store/locationStore';
@@ -43,7 +42,7 @@ export const LocationDetailScreen = ({ id }: { id?: string }) => {
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <Text style={{ color: colors.primary, fontWeight: '600' }}>Go Back</Text>
         </TouchableOpacity>
-      </View>
+      </SafeAreaView>
     );
   }
 
@@ -94,16 +93,16 @@ export const LocationDetailScreen = ({ id }: { id?: string }) => {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         {/* HERO MAP */}
-        <Animated.View entering={FadeIn.duration(400)}>
+        <View>
           <HeroMap 
             latitude={location.latitude} 
             longitude={location.longitude} 
             title={survey.siteName}
             address={location.addressDetails?.formattedAddress || location.address}
           />
-        </Animated.View>
+        </View>
 
-        <Animated.View entering={FadeInUp.delay(200).springify()} style={styles.content}>
+        <View style={styles.content}>
           <MapActionGrid 
             onNavigate={handleNavigate}
             onCopyAddress={() => handleCopy(location.addressDetails?.formattedAddress || location.address || '')}
@@ -148,7 +147,7 @@ export const LocationDetailScreen = ({ id }: { id?: string }) => {
             />
           </View>
 
-        </Animated.View>
+        </View>
       </ScrollView>
 
       <Toast 

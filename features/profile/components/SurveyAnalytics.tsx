@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { BarChart3, TrendingUp, Activity } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -32,8 +32,8 @@ export const SurveyAnalytics: React.FC<SurveyAnalyticsProps> = ({ stats }) => {
         Survey Analytics
       </Text>
 
-      <Animated.View 
-        entering={FadeInDown.delay(700).springify()}
+      <View 
+       
         style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
       >
         <View style={styles.header}>
@@ -93,7 +93,7 @@ export const SurveyAnalytics: React.FC<SurveyAnalyticsProps> = ({ stats }) => {
           </View>
         </View>
 
-      </Animated.View>
+      </View>
     </View>
   );
 };

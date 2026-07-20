@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing, Radius, Shadows } from '@/theme';
@@ -18,7 +18,7 @@ export const OverviewCard = React.memo(function OverviewCard({ todayCompleted, t
   const remaining = Math.max(todayTarget - todayCompleted, 0);
 
   return (
-    <Animated.View entering={FadeInDown.delay(100).duration(400).springify()} style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', borderColor: isDark ? colors.border : '#F1F5F9', ...Shadows.sm }]}>
+    <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', borderColor: isDark ? colors.border : '#F1F5F9', ...Shadows.sm }]}>
       {/* Progress Section */}
       <View style={styles.progressRow}>
         <View style={styles.progressInfo}>
@@ -53,7 +53,7 @@ export const OverviewCard = React.memo(function OverviewCard({ todayCompleted, t
           <Text style={[styles.statLabel, { color: colors.textTertiary }]}>High Priority</Text>
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 });
 

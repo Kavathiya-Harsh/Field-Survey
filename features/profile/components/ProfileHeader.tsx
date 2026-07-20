@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Text, Image, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Camera, CheckCircle2, Shield } from 'lucide-react-native';
-import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
+
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
 import { UserProfile } from '@/features/profile/types';
@@ -18,18 +18,18 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ profile, onEditPho
   return (
     <View style={styles.container}>
       {/* Gradient Background */}
-      <Animated.View entering={FadeIn.duration(600)}>
+      <View>
         <LinearGradient
           colors={[colors.primary, isDark ? colors.primaryContainer : colors.primaryLight]}
           style={styles.gradient}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
         />
-      </Animated.View>
+      </View>
 
       {/* Profile Info Card (overlaps gradient) */}
-      <Animated.View 
-        entering={FadeInDown.duration(700).springify().damping(14).stiffness(120)}
+      <View 
+       
         style={[styles.card, { backgroundColor: colors.surface, ...Shadows.lg }]}
       >
         
@@ -84,7 +84,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ profile, onEditPho
             </Text>
           </View>
         </View>
-      </Animated.View>
+      </View>
     </View>
   );
 };

@@ -1,11 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, Modal as RNModal, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  runOnJS,
-} from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius } from '@/theme';
@@ -20,49 +14,20 @@ export interface ModalProps {
 
 export function Modal({ visible, onClose, title, children, footer }: ModalProps) {
   const { colors } = useTheme();
-  const [showModal, setShowModal] = useState(visible);
-  
-  const opacity = useSharedValue(0);
-  const scale = useSharedValue(0.9);
 
-  useEffect(() => {
-    if (visible) {
-      setShowModal(true);
-      opacity.value = withTiming(1, { duration: 250 });
-      scale.value = withTiming(1, { duration: 250 });
-    } else {
-      opacity.value = withTiming(0, { duration: 200 });
-      scale.value = withTiming(0.9, { duration: 200 }, (finished) => {
-        if (finished) {
-          runOnJS(setShowModal)(false);
-        }
-      });
-    }
-  }, [visible]);
-
-  const animatedOverlayStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
-
-  const animatedContentStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ scale: scale.value }],
-  }));
-
-  if (!showModal) return null;
+  if (!visible) return null;
 
   return (
-    <RNModal transparent visible={showModal} animationType="none" onRequestClose={onClose}>
+    <RNModal transparent visible={visible} animationType="none" onRequestClose={onClose}>
       <TouchableWithoutFeedback onPress={onClose}>
-        <Animated.View style={[styles.overlay, { backgroundColor: colors.overlay }, animatedOverlayStyle]} />
+        <View style={[styles.overlay, { backgroundColor: colors.overlay }]} />
       </TouchableWithoutFeedback>
       
       <View style={[styles.centeredView, { pointerEvents: 'box-none' as any }]}>
-        <Animated.View
+        <View
           style={[
             styles.modalView,
             { backgroundColor: colors.surface },
-            animatedContentStyle,
           ]}
         >
           {title && (
@@ -83,7 +48,7 @@ export function Modal({ visible, onClose, title, children, footer }: ModalProps)
               {footer}
             </View>
           )}
-        </Animated.View>
+        </View>
       </View>
     </RNModal>
   );

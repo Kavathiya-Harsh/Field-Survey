@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
-import Animated, { FadeInUp, FadeOutDown, Layout } from 'react-native-reanimated';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Check } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
@@ -25,9 +25,9 @@ export const SaveActionBar: React.FC<SaveActionBarProps> = ({
   const insets = useSafeAreaInsets();
 
   return (
-    <Animated.View 
-      entering={FadeInUp.duration(400)}
-      exiting={FadeOutDown.duration(400)}
+    <View 
+     
+     
       style={[
         styles.container, 
         { 
@@ -67,7 +67,7 @@ export const SaveActionBar: React.FC<SaveActionBarProps> = ({
           </Text>
         )}
       </TouchableOpacity>
-    </Animated.View>
+    </View>
   );
 };
 

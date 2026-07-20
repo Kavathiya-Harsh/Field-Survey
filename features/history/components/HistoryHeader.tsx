@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing } from '@/theme';
 
@@ -18,7 +18,7 @@ export const HistoryHeader = React.memo(function HistoryHeader({ totalSurveys }:
   });
 
   return (
-    <Animated.View entering={FadeInDown.duration(500).springify()} style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.titleRow}>
         <View>
           <Text style={[styles.title, { color: colors.text }]}>Survey History</Text>
@@ -28,7 +28,7 @@ export const HistoryHeader = React.memo(function HistoryHeader({ totalSurveys }:
         </View>
       </View>
       <Text style={[styles.date, { color: colors.textTertiary }]}>{currentDate}</Text>
-    </Animated.View>
+    </View>
   );
 });
 

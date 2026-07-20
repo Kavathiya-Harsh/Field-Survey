@@ -1,12 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withSpring,
-  runOnJS,
-} from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -25,35 +18,16 @@ export interface ToastProps {
 export function Toast({ visible, message, type = 'info', duration = 3000, onHide }: ToastProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const translateY = useSharedValue(-100);
-  const opacity = useSharedValue(0);
-  const [isMounted, setIsMounted] = useState(visible);
 
   useEffect(() => {
     if (visible) {
-      setIsMounted(true);
-      translateY.value = withSpring(insets.top + Spacing.md, { damping: 15 });
-      opacity.value = withTiming(1, { duration: 300 });
-
       const timer = setTimeout(() => {
-        hideToast();
+        onHide();
       }, duration);
 
       return () => clearTimeout(timer);
-    } else if (isMounted) {
-      hideToast();
     }
-  }, [visible]);
-
-  const hideToast = () => {
-    translateY.value = withTiming(-100, { duration: 300 });
-    opacity.value = withTiming(0, { duration: 300 }, (finished) => {
-      if (finished) {
-        runOnJS(setIsMounted)(false);
-        runOnJS(onHide)();
-      }
-    });
-  };
+  }, [visible, duration, onHide]);
 
   const getBackgroundColor = () => {
     switch (type) {
@@ -79,20 +53,15 @@ export function Toast({ visible, message, type = 'info', duration = 3000, onHide
     }
   };
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: translateY.value }],
-    opacity: opacity.value,
-  }));
-
-  if (!isMounted) return null;
+  if (!visible) return null;
 
   return (
-    <Animated.View style={[styles.container, animatedStyle, Shadows.md, { backgroundColor: getBackgroundColor() }]}>
+    <View style={[styles.container, Shadows.md, { backgroundColor: getBackgroundColor(), top: insets.top + Spacing.md }]}>
       <Ionicons name={getIconName()} size={24} color={getTextColor()} style={styles.icon} />
       <Text style={[Typography.styles.body, { color: getTextColor(), flex: 1 }]}>
         {message}
       </Text>
-    </Animated.View>
+    </View>
   );
 }
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { AlertCircle, ChevronRight } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -28,8 +28,8 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({ pr
   if (isComplete) return null; // Don't show if 100% complete
 
   return (
-    <Animated.View 
-      entering={FadeInDown.delay(delay).springify()}
+    <View 
+     
       style={[styles.container, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}
     >
       <View style={styles.header}>
@@ -54,7 +54,7 @@ export const ProfileCompletionCard: React.FC<ProfileCompletionCardProps> = ({ pr
         </Text>
         <ChevronRight size={16} color={colors.textTertiary} />
       </View>
-    </Animated.View>
+    </View>
   );
 };
 

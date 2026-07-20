@@ -1,14 +1,6 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, Dimensions, Modal } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withTiming,
-  withSpring,
-  withDelay,
-  withSequence,
-  runOnJS,
-} from 'react-native-reanimated';
+
 import { Check } from 'lucide-react-native';
 import { Button } from '@/components/ui/Button';
 import { useTheme } from '@/hooks/useTheme';
@@ -25,67 +17,58 @@ export const SuccessAnimation: React.FC<SuccessAnimationProps> = ({ visible, onC
   const { colors } = useTheme();
 
   // Animation Values
-  const opacity = useSharedValue(0);
-  const scale = useSharedValue(0);
-  const checkmarkScale = useSharedValue(0);
-  const contentTranslateY = useSharedValue(50);
-  const contentOpacity = useSharedValue(0);
+
+
+
+
+
 
   useEffect(() => {
     if (visible) {
       // Background overlay
-      opacity.value = withTiming(1, { duration: 300 });
+
 
       // Circle pop
-      scale.value = withSpring(1, { damping: 12, stiffness: 100 });
+
 
       // Checkmark pop with delay
-      checkmarkScale.value = withDelay(300, withSpring(1, { damping: 10, stiffness: 120 }));
+
 
       // Content slide up
-      contentTranslateY.value = withDelay(500, withSpring(0, { damping: 14, stiffness: 100 }));
-      contentOpacity.value = withDelay(500, withTiming(1, { duration: 400 }));
+
+
     } else {
       // Reset
-      opacity.value = 0;
-      scale.value = 0;
+
+
       checkmarkScale.value = 0;
       contentTranslateY.value = 50;
       contentOpacity.value = 0;
     }
   }, [visible]);
 
-  const animatedOverlayStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-  }));
+  
 
-  const animatedCircleStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
+  
 
-  const animatedCheckmarkStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: checkmarkScale.value }],
-  }));
+  
 
-  const animatedContentStyle = useAnimatedStyle(() => ({
-    opacity: contentOpacity.value,
-    transform: [{ translateY: contentTranslateY.value }],
-  }));
+  
 
   if (!visible) return null;
 
   return (
     <Modal transparent visible={visible} animationType="none">
-      <Animated.View style={[styles.overlay, { backgroundColor: colors.background }, animatedOverlayStyle]}>
+      <View style={[styles.overlay, { backgroundColor: colors.background }]}>
         
         <View style={styles.centerContainer}>
-          <Animated.View style={[styles.circle, { backgroundColor: colors.success + '20' }, animatedCircleStyle]}>
-            <Animated.View style={[styles.innerCircle, { backgroundColor: colors.success }, animatedCheckmarkStyle]}>
+          <View style={[styles.circle, { backgroundColor: colors.success + '20' }]}>
+            <View style={[styles.innerCircle, { backgroundColor: colors.success }]}>
               <Check size={48} color="#FFFFFF" strokeWidth={3} />
-            </Animated.View>
-          </Animated.View>
+            </View>
+          </View>
 
-          <Animated.View style={[styles.contentContainer, animatedContentStyle]}>
+          <View style={[styles.contentContainer]}>
             <Text style={[Typography.styles.h2, { color: colors.text, marginBottom: Spacing.sm }]}>
               Profile Updated!
             </Text>
@@ -98,10 +81,10 @@ export const SuccessAnimation: React.FC<SuccessAnimationProps> = ({ visible, onC
               onPress={onContinue}
               style={styles.button}
             />
-          </Animated.View>
+          </View>
         </View>
 
-      </Animated.View>
+      </View>
     </Modal>
   );
 };

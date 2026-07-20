@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Typography, Spacing, Radius, Shadows } from '@/theme';
@@ -18,7 +18,7 @@ function AchievementCard({ icon, title, description, progress, color, delay }: A
   const { colors, isDark } = useTheme();
 
   return (
-    <Animated.View entering={FadeInRight.delay(delay).duration(500).springify()} style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
+    <View style={[styles.card, { backgroundColor: isDark ? colors.surface : '#ffffff', ...Shadows.sm }]}>
       <View style={[styles.iconWrapper, { backgroundColor: color + '15' }]}>
         <Ionicons name={icon} size={28} color={color} />
       </View>
@@ -34,7 +34,7 @@ function AchievementCard({ icon, title, description, progress, color, delay }: A
           <Text style={[Typography.styles.small, { color: colors.textTertiary, marginLeft: Spacing.xs, fontSize: 10 }]}>{progress}%</Text>
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 }
 

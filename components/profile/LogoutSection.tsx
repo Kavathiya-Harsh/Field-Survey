@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/useTheme';
 import { Spacing } from '@/theme';
@@ -34,7 +34,7 @@ export function LogoutSection() {
   };
 
   return (
-    <Animated.View entering={FadeInDown.delay(800).duration(500)} style={styles.container}>
+    <View style={styles.container}>
       <Button
         title={isLoggingOut ? "Signing out..." : "Sign Out"}
         variant="danger"
@@ -43,7 +43,7 @@ export function LogoutSection() {
         onPress={handleLogout}
         leftIcon={!isLoggingOut ? <Ionicons name="log-out-outline" size={24} color="#ffffff" /> : undefined}
       />
-    </Animated.View>
+    </View>
   );
 }
 
